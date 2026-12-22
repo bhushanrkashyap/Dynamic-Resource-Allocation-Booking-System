@@ -1,0 +1,25 @@
+# Build context is ./frontend
+node_modules
+dist
+build
+coverage
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment (never bake real secrets into the image)
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea
+.vscode
+*.iml
+.DS_Store
+Thumbs.db
+
+# VCS
+.git
+.gitignore
