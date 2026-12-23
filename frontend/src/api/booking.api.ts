@@ -14,15 +14,15 @@ export const TrainApi = {
     const { source, destination, journeyDate, trainNumber } = params;
     return bookingApi
       .get('/api/trains/search', { params: { source, destination, journeyDate, trainNumber } })
-      .then((res) => res.data);
+      .then((res) => Array.isArray(res.data) ? res.data : res.data.content ?? []);
   },
 
   async getById(trainId: number): Promise<TrainResponse> {
     return bookingApi.get(`/api/trains/${trainId}`).then((res) => res.data);
   },
 
-  async getAvailability(trainId: number): Promise<SeatAvailabilityResponse> {
-    return bookingApi.get(`/api/trains/${trainId}/availability`).then((res) => res.data);
+  async getAvailability(trainId: number, journeyDate?: string): Promise<SeatAvailabilityResponse> {
+    return bookingApi.get(`/api/trains/${trainId}/availability`, { params: { journeyDate } }).then((res) => res.data);
   },
 };
 
@@ -52,6 +52,6 @@ export const BookingApi = {
   },
 
   getMyBookings(): Promise<MyBooking[]> {
-    return bookingApi.get('/booking/my').then((res) => res.data);
+    return bookingApi.get('/booking/my').then((res) => Array.isArray(res.data) ? res.data : res.data.content ?? []);
   },
 };

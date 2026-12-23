@@ -10,14 +10,14 @@ export function Footer() {
           <Logo />
           <div>
             <p className="text-sm font-semibold text-white">RailVoyage</p>
-            <p className="text-xs text-slate-400">Reliable train journeys across India.</p>
+            <p className="text-sm text-slate-200">Train journeys across India.</p>
           </div>
         </div>
         <div className="flex items-center gap-2 text-sm">
           <ShieldCheck className="text-accent-500" size={16} />
-          <span className="text-slate-400">Secure payments via sandbox gateway</span>
+          <span className="text-slate-200">Demo checkout. No real charges.</span>
         </div>
-        <p className="text-xs text-slate-500">© {new Date().getFullYear()} RailVoyage</p>
+        <p className="text-sm text-slate-200">© {new Date().getFullYear()} RailVoyage</p>
       </div>
     </footer>
   );

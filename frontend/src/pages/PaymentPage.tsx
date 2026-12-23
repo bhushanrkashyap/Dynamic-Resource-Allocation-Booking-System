@@ -130,11 +130,11 @@ export function PaymentPage() {
     }
   };
 
-  if (phase === 'loading' || !booking) {
+  if (phase === 'loading') {
     return <PageLoader label="Loading booking…" />;
   }
 
-  if (phase === 'failed' && !booking) {
+  if (!booking) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <ErrorState title="Payment unavailable" message={actionError ?? undefined} onRetry={loadBooking} />
@@ -165,9 +165,9 @@ return (
       </div>
 
       <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-card">
-        <h1 className="text-xl font-bold text-slate-900">Secure checkout</h1>
+        <h1 className="text-xl font-bold text-slate-900">Demo checkout</h1>
         <p className="mt-1 text-sm text-slate-500">
-          Pay once and receive your confirmation instantly.
+          This is a sandbox payment. No money will be charged and no real railway ticket is issued.
         </p>
 
         <div className="mt-5 rounded-lg bg-slate-50 p-4">

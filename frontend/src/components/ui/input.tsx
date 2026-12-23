@@ -1,5 +1,6 @@
-import { forwardRef } from 'react';
+import { forwardRef, useId } from 'react';
 import { cn } from '../../utils/classNames';
+import { useFieldMetadata } from './form-field';
 import type { InputHTMLAttributes, TextareaHTMLAttributes, ReactNode } from 'react';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -10,14 +11,18 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const inputBase =
   'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 ' +
-  'placeholder-slate-400 transition-shadow focus:border-blue-600 focus:ring-2 focus:ring-blue-200';
+  'placeholder-slate-500 transition-shadow focus:border-blue-600 focus:ring-2 focus:ring-blue-200';
 
 export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
   const { label, error, icon, className, ...rest } = props;
+  const field = useFieldMetadata();
+  const generatedId = useId();
+  const inputId = rest.id ?? field?.id ?? generatedId;
+  const hasError = !!(field?.invalid || error);
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
       {label ? (
-        <label className="text-sm font-medium text-slate-700">{label}</label>
+        <label htmlFor={inputId} className="text-sm font-medium text-slate-700">{label}</label>
       ) : null}
       <div className="relative">
         {icon ? (
@@ -27,11 +32,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
         ) : null}
         <input
           ref={ref}
-          className={cn(inputBase, icon && 'pl-10', error && 'border-red-500 focus:ring-red-200')}
+          id={inputId}
+          aria-invalid={hasError}
+          aria-describedby={field?.descriptionId}
+          className={cn(inputBase, icon && 'pl-10', hasError && 'border-red-500 focus:ring-red-200')}
           {...rest}
         />
       </div>
-      {error ? <span className="text-xs text-red-600">{error}</span> : null}
+      {error && !field ? <span className="text-xs text-red-600">{error}</span> : null}
     </div>
   );
 });

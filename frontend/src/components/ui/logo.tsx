@@ -22,8 +22,8 @@ export function LogoMark({ className }: { className?: string }) {
         <span className="font-display text-lg font-bold tracking-tight text-slate-900">
           RailVoyage
         </span>
-        <span className="text-[11px] font-medium uppercase tracking-widest text-slate-500">
-          Book · Travel · Arrive
+        <span className="text-xs font-medium text-slate-500">
+          Train journeys, made simple
         </span>
       </span>
     </span>

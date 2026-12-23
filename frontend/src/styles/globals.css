@@ -2,7 +2,7 @@
 
 @theme {
   /* Brand palette */
-  --color-brand-900: #0b1f35;
+  --color-brand-900: #16425b;
   --color-brand-800: #112e4b;
   --color-brand-950: #081324;
 
@@ -14,8 +14,8 @@
   --color-gold: #d4a35c;
 
   /* Typography */
-  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-display: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
 
   /* Shadows */
   --shadow-card: 0 10px 30px rgba(11, 31, 53, 0.08);
@@ -60,6 +60,11 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    line-height: 1.1;
   }
 
   ::selection {
@@ -120,7 +125,20 @@
 /* Ticket / card */
 .ticket-card { border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow: 0 12px 30px rgba(11,31,53,0.09); }
 
-/* Responsive tweaks */
-@media (max-width: 640px) {
-  .font-display { font-size: 18px; }
+@layer base {
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+  }
+
+  input, select, textarea {
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  @media (max-width: 640px) {
+    input, select, textarea {
+      font-size: 16px;
+    }
+  }
 }

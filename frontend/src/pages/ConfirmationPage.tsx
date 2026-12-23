@@ -70,7 +70,9 @@ export function ConfirmationPage() {
         <h1 className="mt-4 text-2xl font-bold text-slate-900">
           {paid ? 'Booking confirmed and paid' : 'Booking created'}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">Thank you, {booking.userEmail}. Your journey is locked in.</p>
+        <p className="mt-1 text-sm text-slate-500">
+          {paid ? 'Your demo payment was received. This confirmation is not valid for railway travel.' : 'Your booking is awaiting payment. Complete checkout before the seat hold expires.'}
+        </p>
         <div className="mt-3 flex justify-center">
           {paid ? <PaymentStatusBadge status="SUCCESS" /> : <BookingStatusBadge status={booking.bookingStatus} />}
         </div>

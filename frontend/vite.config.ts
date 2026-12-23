@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
         '/api/payments': { target: paymentTarget, changeOrigin: true, secure: false },
         // Booking service: trains + booking
         '/api/trains': { target: bookingTarget, changeOrigin: true, secure: false },
+        '/api/stations': { target: bookingTarget, changeOrigin: true, secure: false },
         '/booking': { target: bookingTarget, changeOrigin: true, secure: false },
         // Auth profile endpoints
         '/profile': { target: authTarget, changeOrigin: true, secure: false },

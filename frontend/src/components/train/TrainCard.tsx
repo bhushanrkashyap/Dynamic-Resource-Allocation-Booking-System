@@ -15,7 +15,7 @@ export function TrainCard({ train, className }: { train: TrainSearchResult; clas
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
             <MapPinned size={14} className="text-blue-600" />
             <span className="font-semibold text-brand-900">#{train.trainNumber}</span>
             <span>·</span>

@@ -38,7 +38,7 @@ export function ResetPasswordPage() {
   const {
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: { newPassword: '', confirmPassword: '' },
@@ -88,7 +88,6 @@ export function ResetPasswordPage() {
               autoComplete="new-password"
               icon={<KeyRound size={16} />}
               placeholder="8–20 chars with upper, lower, number & symbol"
-              error={errors.newPassword?.message}
               {...f}
             />
           )}
@@ -100,7 +99,6 @@ export function ResetPasswordPage() {
               type="password"
               autoComplete="new-password"
               icon={<Lock size={16} />}
-              error={errors.confirmPassword?.message}
               {...f}
             />
           )}

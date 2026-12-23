@@ -24,7 +24,7 @@ export function ForgotPasswordPage() {
   const {
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: { email: '' },
@@ -69,7 +69,6 @@ export function ForgotPasswordPage() {
               autoComplete="email"
               placeholder="you@example.com"
               icon={<Mail size={16} />}
-              error={errors.email?.message}
               {...f}
             />
           )}

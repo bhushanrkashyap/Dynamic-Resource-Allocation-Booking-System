@@ -37,6 +37,10 @@ export interface MessageResponse {
 }
 
 export interface ProfileResponse {
+  city?: string;
+  state?: string;
+  country?: string;
+  address?: string;
   username: string;
   email: string;
   role: Role;
@@ -49,7 +53,7 @@ export interface UpdateProfileRequest {
   country: string;
   state: string;
   address: string;
-  phoneNumber: string;
+  phoneNumber?: string;
 }
 
 export interface ForgotPasswordRequest {

@@ -22,23 +22,23 @@ const searchSchema = z.object({
 type SearchFormData = z.infer<typeof searchSchema>;
 
 export function SearchForm({ compact, onSubmitting }: { compact?: boolean; onSubmitting?: () => void }) {
-  const { search } = useSearch();
+  const { query, search } = useSearch();
   const navigate = useNavigate();
+  const minDate = new Date().toISOString().split('T')[0];
+
   const {
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = useForm<SearchFormData>({
     resolver: zodResolver(searchSchema) as Resolver<SearchFormData>,
-  defaultValues: {
-      source: '',
-      destination: '',
-      journeyDate: '',
+    defaultValues: {
+      source: query?.source ?? '',
+      destination: query?.destination ?? '',
+      journeyDate: query?.journeyDate ?? minDate,
       passengers: 1,
     },
   });
-
-  const minDate = new Date().toISOString().split('T')[0];
 
   const onSubmit = (values: SearchFormData) => {
     onSubmitting?.();
@@ -55,14 +55,13 @@ export function SearchForm({ compact, onSubmitting }: { compact?: boolean; onSub
       onSubmit={handleSubmit(onSubmit)}
       className={compact ? 'rounded-xl border border-slate-200 bg-white p-4 shadow-sm' : ''}
     >
-      <div className={compact ? 'grid gap-3 md:grid-cols-5' : 'grid gap-4 md:grid-cols-2 lg:grid-cols-4'}>
+      <div className={compact ? 'grid gap-3 md:grid-cols-4' : 'grid gap-4 md:grid-cols-2'}>
         <FormField control={control} name="source" label="From">
           {(f) => (
             <StationAutocomplete
               value={String(f.value ?? '')}
               onChange={(value) => f.onChange(value)}
               placeholder="Departure city or station"
-              error={errors.source?.message}
               icon={<ArrowRightLeft size={15} className="rotate-180" />}
             />
           )}
@@ -74,7 +73,6 @@ export function SearchForm({ compact, onSubmitting }: { compact?: boolean; onSub
               value={String(f.value ?? '')}
               onChange={(value) => f.onChange(value)}
               placeholder="Arrival city or station"
-              error={errors.destination?.message}
               icon={<ArrowRightLeft size={15} />}
             />
           )}
@@ -86,7 +84,6 @@ export function SearchForm({ compact, onSubmitting }: { compact?: boolean; onSub
               type="date"
               min={minDate}
               icon={<CalendarDays size={15} />}
-              error={errors.journeyDate?.message}
               {...f}
             />
           )}
@@ -99,7 +96,6 @@ export function SearchForm({ compact, onSubmitting }: { compact?: boolean; onSub
               min={1}
               max={6}
               icon={<Users size={15} />}
-              error={errors.passengers?.message}
               {...f}
             />
           )}

@@ -3,7 +3,9 @@ import type { PaymentResponse, PaymentInitiateRequest } from '../types/payment';
 
 export const PaymentApi = {
   async initiate(payload: PaymentInitiateRequest): Promise<PaymentResponse> {
-    return paymentApi.post('/api/payments/initiate', payload).then((res) => res.data);
+    return paymentApi.post('/api/payments/initiate', payload, {
+      headers: { 'Idempotency-Key': `railvoyage-booking-${payload.bookingId}` },
+    }).then((res) => res.data);
   },
 
   async confirm(paymentId: string): Promise<PaymentResponse> {

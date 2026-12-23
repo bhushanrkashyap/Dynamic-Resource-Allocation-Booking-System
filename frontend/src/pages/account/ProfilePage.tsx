@@ -52,11 +52,11 @@ export function ProfilePage() {
         setProfile(p);
         reset({
           username: p.username,
-          city: '',
-          state: '',
-          country: '',
-          address: '',
-          phoneNumber: '',
+          city: p.city ?? '',
+          state: p.state ?? '',
+          country: p.country ?? '',
+          address: p.address ?? '',
+          phoneNumber: p.phoneNumber ?? '',
         });
       })
       .catch((e) => setLoadError(e instanceof Error ? e.message : 'Unable to load your profile.'))
@@ -67,15 +67,15 @@ export function ProfilePage() {
     setSaving(true);
     setSaved(false);
     try {
-      await AuthApi.updateProfile({
+      const updated = await AuthApi.updateProfile({
         username: values.username,
         city: values.city ?? '',
         state: values.state ?? '',
         country: values.country ?? '',
         address: values.address ?? '',
-        phoneNumber: values.phoneNumber ?? '',
+        phoneNumber: values.phoneNumber || profile?.phoneNumber,
       });
-      setProfile((p) => (p ? { ...p, username: values.username } : p));
+      setProfile(updated);
       await refreshProfile();
       setSaved(true);
       toast.success('Profile updated');
@@ -96,7 +96,7 @@ export function ProfilePage() {
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-card">
       <h2 className="text-lg font-semibold text-slate-900">Profile details</h2>
       <p className="mt-1 text-sm text-slate-500">
-        Your email and role are managed by the Auth Service and cannot be edited here.
+        Your email address and account role cannot be edited here.
       </p>
       <div className="mt-4 flex flex-wrap gap-4 rounded-lg bg-slate-50 p-4">
         <div className="flex items-center gap-2 text-sm text-slate-600">
@@ -137,7 +137,7 @@ export function ProfilePage() {
           {(f) => <Input error={errors.address?.message} {...f} />}
         </FormField>
 
-        <FormField control={control} name="phoneNumber" label="Mobile number" hint="Leave blank to keep your registered number unchanged within this session.">
+        <FormField control={control} name="phoneNumber" label="Mobile number" hint="Leave blank to keep your current number.">
           {(f) => <Input type="tel" maxLength={10} error={errors.phoneNumber?.message} icon={<Phone size={15} />} {...f} />}
         </FormField>
 

@@ -1,7 +1,7 @@
 const STEPS = [
-  { id: '01', title: 'Search routes', text: 'Enter origin, destination, and travel date for live schedules.' },
-  { id: '02', title: 'Pick seats & berth', text: 'Add travellers and select your preferred berth allocation.' },
-  { id: '03', title: 'Pay & get e-ticket', text: 'Complete secure checkout and receive your PNR immediately.' },
+  { id: '01', title: 'Search trains', text: 'Choose your departure station, destination, and travel date.' },
+  { id: '02', title: 'Add travellers', text: 'Enter passenger details and choose a berth preference. Seats are assigned automatically.' },
+  { id: '03', title: 'Confirm your booking', text: 'Complete the demo payment, then find your confirmation in My bookings.' },
 ];
 
 export function JourneySteps() {
@@ -16,9 +16,9 @@ export function JourneySteps() {
         {STEPS.map((s) => (
           <div
             key={s.id}
-            className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+            className="border-l-2 border-slate-300 py-2 pl-5"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-sm font-bold text-blue-700">
+            <span className="font-display text-3xl font-semibold text-brand-900">
               {s.id}
             </span>
             <h3 className="mt-4 text-base font-semibold text-slate-900">{s.title}</h3>

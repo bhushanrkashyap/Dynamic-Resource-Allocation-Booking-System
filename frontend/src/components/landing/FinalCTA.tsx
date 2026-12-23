@@ -10,7 +10,7 @@ export function FinalCTA() {
               <a href="/search" className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-3 font-semibold text-slate-900">Search trains</a>
             </div>
           </div>
-          <div className="hidden lg:block bg-[url('/assets/images/scenic/scenic-1.avif')] bg-cover bg-center" />
+          <div className="hidden lg:block bg-[url('/assets/images/destinations/goa.jpg')] bg-cover bg-center" />
         </div>
       </div>
     </section>

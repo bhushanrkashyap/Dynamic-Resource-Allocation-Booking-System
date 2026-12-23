@@ -42,12 +42,12 @@ export function BookingDetailPage() {
     load();
   }, [load]);
 
-  if (loading || !booking) return <PageLoader label="Loading booking…" />;
+  if (loading) return <PageLoader label="Loading booking…" />;
 
-  if (error) {
+  if (error || !booking) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <ErrorState title="Booking unavailable" message={error} onRetry={load} />
+        <ErrorState title="Booking unavailable" message={error ?? 'This booking could not be found.'} onRetry={load} />
       </div>
     );
   }
@@ -108,7 +108,7 @@ export function BookingDetailPage() {
           <dd className="text-2xl font-bold text-slate-900">{fmt.fare(booking.fare)}</dd>
         </dl>
 
-        {booking.bookingStatus !== 'CANCELLED' && !paid ? (
+        {booking.bookingStatus === 'PENDING_PAYMENT' && !paid ? (
           <Link
             to={`/payment/${booking.bookingId}`}
             className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"

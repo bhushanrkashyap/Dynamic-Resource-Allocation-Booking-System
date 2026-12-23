@@ -1,6 +1,6 @@
 export type Gender = 'MALE' | 'FEMALE';
 export type BerthPreference = 'LOWER' | 'MIDDLE' | 'UPPER' | 'SIDE_LOWER' | 'SIDE_UPPER';
-export type BookingStatus = 'CANCELLED' | 'WAITING' | 'CONFIRMED';
+export type BookingStatus = 'CANCELLED' | 'WAITING' | 'CONFIRMED' | 'WAITLISTED' | 'EXPIRED' | 'RAC' | 'PENDING_PAYMENT';
 
 export interface Passenger {
   name: string;

@@ -12,10 +12,7 @@ WORKDIR /app
 
 # Install dependencies first (layer caching)
 COPY package.json package-lock.json ./
-RUN npm install --include=optional --no-audit --no-fund
-
-# Install platform-specific optional dependencies
-RUN npm install @rollup/rollup-linux-x64-gnu @tailwindcss/oxide-linux-x64-gnu lightningcss-linux-x64-gnu @napi-rs/lzma-linux-x64-gnu --no-save --no-audit --no-fund
+RUN npm ci --include=optional --no-audit --no-fund
 
 # Copy configuration files
 COPY tsconfig.json vite.config.ts index.html ./
@@ -40,7 +37,8 @@ FROM nginx:alpine
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Copy nginx configuration (SPA routing + API proxy)
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+ENV AUTH_UPSTREAM=auth-service BOOKING_UPSTREAM=booking-service PAYMENT_UPSTREAM=payment-service
 
 # Expose port
 EXPOSE 5173

@@ -22,6 +22,10 @@ export function BookingStatusBadge({ status }: { status: BookingStatus }) {
   const map: Record<BookingStatus, { label: string; variant: 'success' | 'destructive' | 'warning' }> = {
     CONFIRMED: { label: 'Confirmed', variant: 'success' },
     CANCELLED: { label: 'Cancelled', variant: 'destructive' },
+    EXPIRED: { label: 'Hold expired', variant: 'destructive' },
+    PENDING_PAYMENT: { label: 'Awaiting payment', variant: 'warning' },
+    RAC: { label: 'Reservation against cancellation', variant: 'warning' },
+    WAITLISTED: { label: 'Waiting list', variant: 'warning' },
     WAITING: { label: 'Waiting list', variant: 'warning' },
   };
   const s = map[status] ?? { label: status, variant: 'warning' as const };

@@ -29,7 +29,7 @@ export function TrainDetailPage() {
     try {
       const [t, a] = await Promise.all([
         TrainApi.getById(id),
-        TrainApi.getAvailability(id).catch(() => null),
+        TrainApi.getAvailability(id, query?.journeyDate).catch(() => null),
       ]);
       setTrain(t);
       setAvailability(a);
@@ -38,7 +38,7 @@ export function TrainDetailPage() {
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, query?.journeyDate]);
 
   useEffect(() => {
     load();
@@ -100,13 +100,13 @@ export function TrainDetailPage() {
             <p className="text-xs text-slate-500">per traveller</p>
           </div>
         </div>
-<div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
           <div className="border-r border-slate-200 pr-4">
             <p className="text-2xl font-bold text-slate-900">{fmt.time(train.departureTime)}</p>
             <p className="mt-0.5 text-sm text-slate-600">{train.source}</p>
             <p className="text-xs text-slate-400">{fmt.date(train.departureTime)}</p>
           </div>
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-start sm:items-center">
             <span className="text-xs text-slate-500">{fmt.duration(train.durationInMinutes)}</span>
             <div className="relative my-2 h-0.5 w-32 rounded bg-brand-900/30 sm:w-40">
               <span className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-brand-900 bg-white" />

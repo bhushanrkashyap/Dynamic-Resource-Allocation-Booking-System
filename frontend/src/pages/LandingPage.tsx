@@ -3,10 +3,10 @@ import { JourneySteps } from '../components/landing/JourneySteps';
 import { DestinationCard } from '../components/landing/DestinationCard';
 
 const POPULAR_ROUTES = [
-  { title: 'Bengaluru → Goa', subtitle: 'Scenic coastal route', image: '/assets/images/destinations/goa.jpg' },
-  { title: 'Mumbai → Goa', subtitle: 'Konkan railway views', image: '/assets/images/destinations/mumbai.jpg' },
-  { title: 'Delhi → Jaipur', subtitle: 'Pink City express', image: '/assets/images/destinations/jaipur.jpg' },
-  { title: 'Bengaluru → Chennai', subtitle: 'Daily intercity link', image: '/assets/images/destinations/kerala.jpg' },
+  { title: 'Delhi to Mumbai', subtitle: 'New Delhi to Mumbai CSMT', source: 'NDLS', destination: 'CSMT' },
+  { title: 'Chennai to Bengaluru', subtitle: 'Chennai Central to KSR Bengaluru', source: 'MAS', destination: 'SBC' },
+  { title: 'Delhi to Chennai', subtitle: 'New Delhi to Chennai Central', source: 'NDLS', destination: 'MAS' },
+  { title: 'Bengaluru to Mysuru', subtitle: 'KSR Bengaluru to Mysuru Junction', source: 'SBC', destination: 'MYS' },
 ];
 
 export function LandingPage() {
@@ -17,8 +17,8 @@ export function LandingPage() {
       <section className="mx-auto w-full max-w-7xl px-4 pt-14 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">Popular routes</h2>
-            <p className="mt-1 text-sm text-slate-600">Frequently booked corridors across India.</p>
+            <h2 className="text-4xl font-semibold text-brand-900">Find your next connection</h2>
+            <p className="mt-2 text-base text-slate-600">Start with a route. Pick the date that works for you.</p>
           </div>
         </div>
 
@@ -28,7 +28,8 @@ export function LandingPage() {
               key={route.title}
               title={route.title}
               subtitle={route.subtitle}
-              image={route.image}
+              source={route.source}
+              destination={route.destination}
             />
           ))}
         </div>

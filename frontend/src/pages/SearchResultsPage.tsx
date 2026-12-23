@@ -27,7 +27,7 @@ export function SearchResultsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-0">
             <p className="text-xs text-slate-500">Showing trains</p>
-            <p className="text-lg font-semibold text-slate-900 text-capitalize">
+            <p className="text-lg font-semibold capitalize text-slate-900">
               {query.source} <span className="text-slate-400">→</span> {query.destination}
             </p>
           </div>

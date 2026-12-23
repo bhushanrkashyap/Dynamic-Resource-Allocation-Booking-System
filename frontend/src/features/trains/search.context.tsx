@@ -10,6 +10,7 @@ import { TrainApi } from '../../api/booking.api';
 import type { TrainSearchResult } from '../../types/train';
 
 export interface SearchQuery {
+  passengers?: number;
   source: string;
   destination: string;
   journeyDate: string;

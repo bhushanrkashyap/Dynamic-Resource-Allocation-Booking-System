@@ -33,9 +33,9 @@ export function BookingPage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [passengers, setPassengers] = useState<PassengerDraft[]>([
-    { name: '', age: '25', gender: 'MALE' },
-  ]);
+  const [passengers, setPassengers] = useState<PassengerDraft[]>(() =>
+    Array.from({ length: query?.passengers ?? 1 }, () => ({ name: '', age: '25', gender: 'MALE' })),
+  );
   const [berthPreference, setBerthPreference] = useState<BerthPreference>('LOWER');
 
   const journeyDate = query?.journeyDate ?? new Date().toISOString().slice(0, 10);
@@ -47,14 +47,14 @@ export function BookingPage() {
       setLoading(false);
       return;
     }
-    Promise.all([TrainApi.getById(id), TrainApi.getAvailability(id)])
+    Promise.all([TrainApi.getById(id), TrainApi.getAvailability(id, journeyDate)])
       .then(([t, a]) => {
         setTrain(t);
         setAvailability(a);
       })
       .catch((e) => setLoadError(e instanceof Error ? e.message : 'Unable to load train.'))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, journeyDate]);
 
   const updatePassenger = (idx: number, patch: Partial<PassengerDraft>) => {
     setPassengers((prev) => prev.map((p, i) => (i === idx ? { ...p, ...patch } : p)));
@@ -186,11 +186,13 @@ export function BookingPage() {
               <p className="mb-2 text-xs font-semibold text-slate-500">Passenger {idx + 1}</p>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <Input
+                  label="Passenger name"
                   placeholder="Name as per ID"
                   value={p.name}
                   onChange={(e) => updatePassenger(idx, { name: e.target.value })}
                 />
                 <Input
+                  label="Age"
                   type="number"
                   min={1}
                   max={120}
@@ -198,6 +200,7 @@ export function BookingPage() {
                   onChange={(e) => updatePassenger(idx, { age: e.target.value })}
                 />
                 <Select
+                  label="Gender"
                   value={p.gender}
                   onChange={(e) => updatePassenger(idx, { gender: e.target.value as Gender })}
                 >

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, LogIn, UserPlus, LogOut, UserCircle } from 'lucide-react';
 import { useAuth } from '../../features/auth/auth.context';
 import { LogoMark } from '../ui/logo';
@@ -109,6 +109,16 @@ function AuthButtons({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [open]);
   const { isAuthenticated, isLoading, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -130,14 +140,16 @@ export function Navbar() {
         {/* Mobile menu */}
         <div className="lg:hidden">
           <button
-            aria-label="Toggle menu"
-            className="rounded-md p-2 text-slate-700 hover:bg-slate-100"
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-slate-700 hover:bg-slate-100"
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
           {open ? (
-            <div className="absolute inset-x-0 top-full z-50 border-b border-slate-200 bg-white p-4 shadow-lg">
+            <nav id="mobile-navigation" aria-label="Mobile navigation" className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white p-4 shadow-lg">
               <div className="flex flex-col gap-1">
                 <NavItems onNavigate={() => setOpen(false)} />
                 {isLoading ? (
@@ -189,7 +201,7 @@ export function Navbar() {
                   </div>
                 )}
               </div>
-            </div>
+            </nav>
           ) : null}
         </div>
       </div>
